@@ -33,7 +33,7 @@ def parse_readme(md_text: str) -> list[Posting]:
                 company_name = last_company
             else:
                 last_company = company_name
-            if "🔒" in cells[0].get_text() or "🎓" in cells[1].get_text():
+            if "🔒" in row.get_text() or "🎓" in cells[1].get_text():
                 continue
             role = cells[1].get_text(strip=True)
             location = cells[2].get_text(strip=True)
@@ -52,4 +52,3 @@ if __name__ == "__main__":
     with open('tests/README.md', 'r', encoding='utf-8') as file:
         md_text = file.read()
     posting = parse_readme(md_text)
-    print(len(posting))
