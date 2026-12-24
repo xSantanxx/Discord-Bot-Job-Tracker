@@ -1,4 +1,5 @@
 import sqlite3
+from parser import parse_readme, Posting
 
 def connect_to_db(db_path: str = 'discordbot.db') -> sqlite3.Connection:
     conn = sqlite3.connect(db_path)
@@ -25,3 +26,11 @@ def mark_posted(conn: sqlite3.Connection, posting_key: str, posted_at: str):
 def get_posting(conn: sqlite3.Connection, posting_key: str):
     with conn:
         return conn.execute('''SELECT * FROM seen_postings WHERE posting_key = ?''', (posting_key,)).fetchone()
+
+def get_new_postings(conn: sqlite3.Connection, postings: list[Posting]):
+    list_of_postings = []
+    for posting in postings:
+        result = get_posting(conn, posting.application_url)
+        if result is None:
+            list_of_postings.append(posting)
+    return list_of_postings
